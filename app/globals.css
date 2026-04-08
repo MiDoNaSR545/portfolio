@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f4f4f7;
+    --bg-secondary: #eaeaef;
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --text-primary: #0c0c16;
+    --text-secondary: #46465f;
+    --text-muted: #88889a;
+    --border: rgba(0, 0, 0, 0.07);
+    --accent: #00b360;
+    --accent-glow: rgba(0, 179, 96, 0.13);
+    --grid-line: rgba(0, 0, 0, 0.035);
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  .dark {
+    --bg-primary: #060609;
+    --bg-secondary: #0d0d14;
+    --bg-card: rgba(14, 14, 22, 0.85);
+    --text-primary: #eaeaf4;
+    --text-secondary: #9090aa;
+    --text-muted: #56566a;
+    --border: rgba(255, 255, 255, 0.055);
+    --accent: #00ff87;
+    --accent-glow: rgba(0, 255, 135, 0.11);
+    --grid-line: rgba(255, 255, 255, 0.022);
+    --shadow: 0 4px 32px rgba(0,0,0,0.4);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--accent-glow);
+    color: var(--accent);
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; opacity: 0.6; }
+}
+
+@layer components {
+  /* Grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Cards */
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .glass-card:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 0 0 1px var(--border);
+  }
+  .dark .glass-card:hover {
+    box-shadow: 0 8px 48px rgba(0,255,135,0.06), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+
+  /* Typography system */
+  .section-label {
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .heading-xl {
+    font-family: var(--font-syne), sans-serif;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+  }
+
+  .heading-lg {
+    font-family: var(--font-syne), sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    color: var(--text-primary);
+  }
+
+  .body-text {
+    color: var(--text-secondary);
+    line-height: 1.78;
+    font-size: 0.975rem;
+    font-weight: 400;
+  }
+
+  .mono-text {
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+  }
+
+  /* Glowing dot indicator */
+  .glow-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent), 0 0 22px var(--accent-glow);
+    animation: glowPulse 2.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  /* Divider line */
+  .section-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 1rem 0 2rem;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility */
+.fade-slide-up {
+  animation: fadeSlideUp 0.65s ease forwards;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
